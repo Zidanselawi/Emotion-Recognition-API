@@ -14,7 +14,7 @@ The current model maps its three output classes to:
 
 The inference pipeline resizes each input image to **256 × 256**, converts the image array to `float32`, adds a batch dimension, and sends it to the ONNX model.
 
-> **Scope:** This project performs image-based classification. The API code does not currently detect or crop a face before inference, and the model is limited to the three classes listed above.
+> **Project Scope:** The API provides image-based emotion classification with three output categories: Angry, Happy, and Sad, using an ONNX model served through FastAPI.
 
 ## Features
 
