@@ -12,7 +12,7 @@ The model maps its three output classes to the following emotions:
 | 1 | Happy |
 | 2 | Sad |
 
-The inference pipeline resizes each input image to **256 × 256**, converts the image array to \`float32\`, adds a batch dimension, and sends it to the ONNX model.
+The inference pipeline resizes each input image to **256 × 256**, converts the image array to `float32`, adds a batch dimension, and sends it to the ONNX model.
 
 ## Features
 
@@ -38,7 +38,7 @@ The inference pipeline resizes each input image to **256 × 256**, converts the 
 
 ## Project Structure
 
-\`\`\`text
+```text
 .
 ├── README.md
 ├── requirements.txt
@@ -58,48 +58,48 @@ The inference pipeline resizes each input image to **256 × 256**, converts the 
             └── schemas/
                 ├── input.py
                 └── output.py
-\`\`\`
+```
 
 ## Getting Started
 
 ### 1. Clone the repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/Zidanselawi/Emotion-Recognition-API.git
 cd Emotion-Recognition-API
-\`\`\`
+```
 
 ### 2. Create and activate a virtual environment
 
 **Windows (PowerShell):**
 
-\`\`\`powershell
+```powershell
 python -m venv .venv
 .venv\Scripts\Activate.ps1
-\`\`\`
+```
 
 **macOS / Linux:**
 
-\`\`\`bash
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-\`\`\`
+```
 
 ### 3. Install dependencies
 
-\`\`\`bash
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-\`\`\`
+```
 
 ### 4. Run the API
 
-The application imports the \`service\` package and loads the ONNX model using a path relative to the \`emotions_detection\` working directory. Start the server from that directory:
+The application imports the `service` package and loads the ONNX model using a path relative to the `emotions_detection` working directory. Start the server from that directory:
 
-\`\`\`bash
+```bash
 cd emotions_detection
 uvicorn service.main:app --reload
-\`\`\`
+```
 
 The API will be available at:
 
@@ -111,40 +111,40 @@ The API will be available at:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | \`/\` | Basic service response |
-| GET | \`/test/\` | Test endpoint |
-| POST | \`/detect/\` | Upload an image and receive an emotion prediction |
+| GET | `/` | Basic service response |
+| GET | `/test/` | Test endpoint |
+| POST | `/detect/` | Upload an image and receive an emotion prediction |
 
 ### Predict an Emotion
 
-Send a \`multipart/form-data\` request to \`POST /detect/\`. The uploaded file field must be named \`im\`.
+Send a `multipart/form-data` request to `POST /detect/`. The uploaded file field must be named `im`.
 
 **cURL example:**
 
-\`\`\`bash
-curl -X POST "http://127.0.0.1:8000/detect/" \\
+```bash
+curl -X POST "http://127.0.0.1:8000/detect/" \
   -F "im=@path/to/your/image.jpg"
-\`\`\`
+```
 
 **Example response:**
 
-\`\`\`json
+```json
 {
   "emotion": "happy",
   "time_elapsed": "0.12",
   "time_elapsed_preprocess": "0.03"
 }
-\`\`\`
+```
 
 The timing values are illustrative; actual values depend on the hardware and input image.
 
 ## Model Details
 
-- Model file: \`emotions_detection/service/core/logic/zidan.onnx\`
-- ONNX input name: \`input_layer_3\`
-- ONNX output name: \`output_0\`
-- Configured execution provider: \`CPUExecutionProvider\`
-- Input image size used by preprocessing: \`256 × 256\`
+- Model file: `emotions_detection/service/core/logic/zidan.onnx`
+- ONNX input name: `input_layer_3`
+- ONNX output name: `output_0`
+- Configured execution provider: `CPUExecutionProvider`
+- Input image size used by preprocessing: `256 × 256`
 
 ## Author
 
