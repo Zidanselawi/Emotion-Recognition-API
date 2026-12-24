@@ -148,16 +148,9 @@ The timing values are illustrative; actual values depend on the hardware and inp
 - Configured execution provider: `CPUExecutionProvider`
 - Input image size used by preprocessing: `256 × 256`
 
-## Current Limitations and Potential Improvements
+## Scope
 
-- Add face detection and face cropping before classification.
-- Validate decoded image content instead of relying only on the filename extension.
-- Handle corrupted or unreadable image uploads gracefully.
-- Resolve the ONNX model path relative to the source file rather than the current working directory.
-- Load the ONNX session through a FastAPI lifespan handler and manage it as application state.
-- Add automated tests for valid images, invalid formats, corrupted files, and inference responses.
-- Consider returning numeric timing values and confidence scores if supported by the model output.
-- Remove committed virtual-environment and Python cache files from the repository and keep them excluded with `.gitignore`.
+The API performs image-based classification across the three emotion classes described above, using ONNX Runtime for inference.
 
 ## Author
 
