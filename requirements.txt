@@ -1,0 +1,11 @@
+fastapi==0.124.4
+uvicorn==0.33.0
+python-multipart==0.0.20
+onnxruntime==1.19.2
+numpy==1.24.4
+opencv-python==5.0.0.93
+Pillow==10.4.0
+pydantic==2.10.6
+
+# Optional: process manager for Linux deployments
+gunicorn==23.0.0
