@@ -1,10 +1,10 @@
 # Emotion Recognition API
 
-A REST API for image-based emotion classification. The service accepts an uploaded image, preprocesses it with OpenCV and NumPy, and performs inference with an ONNX model using ONNX Runtime. FastAPI exposes the prediction through a JSON response.
+A REST API for image-based emotion classification. The service accepts an uploaded image, preprocesses it with OpenCV and NumPy, and performs inference with an ONNX model using ONNX Runtime. FastAPI exposes predictions through a JSON response.
 
 ## Overview
 
-The current model maps its three output classes to:
+The model maps its three output classes to the following emotions:
 
 | Class index | Predicted emotion |
 |---:|---|
@@ -12,9 +12,7 @@ The current model maps its three output classes to:
 | 1 | Happy |
 | 2 | Sad |
 
-The inference pipeline resizes each input image to **256 × 256**, converts the image array to `float32`, adds a batch dimension, and sends it to the ONNX model.
-
-> **Project Scope:** The API provides image-based emotion classification with three output categories: Angry, Happy, and Sad, using an ONNX model served through FastAPI.
+The inference pipeline resizes each input image to **256 × 256**, converts the image array to \`float32\`, adds a batch dimension, and sends it to the ONNX model.
 
 ## Features
 
@@ -40,12 +38,11 @@ The inference pipeline resizes each input image to **256 × 256**, converts the 
 
 ## Project Structure
 
-```text
+\`\`\`text
 .
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-├── basic.py
 └── emotions_detection/
     └── service/
         ├── main.py
@@ -59,49 +56,50 @@ The inference pipeline resizes each input image to **256 × 256**, converts the 
             │   ├── onnx_inference.py
             │   └── zidan.onnx
             └── schemas/
+                ├── input.py
                 └── output.py
-```
+\`\`\`
 
 ## Getting Started
 
 ### 1. Clone the repository
 
-```bash
+\`\`\`bash
 git clone https://github.com/Zidanselawi/Emotion-Recognition-API.git
 cd Emotion-Recognition-API
-```
+\`\`\`
 
 ### 2. Create and activate a virtual environment
 
 **Windows (PowerShell):**
 
-```powershell
+\`\`\`powershell
 python -m venv .venv
-.venv\\Scripts\\Activate.ps1
-```
+.venv\Scripts\Activate.ps1
+\`\`\`
 
 **macOS / Linux:**
 
-```bash
+\`\`\`bash
 python3 -m venv .venv
 source .venv/bin/activate
-```
+\`\`\`
 
 ### 3. Install dependencies
 
-```bash
+\`\`\`bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-```
+\`\`\`
 
 ### 4. Run the API
 
-The application imports the `service` package and loads the ONNX model using a path relative to the `emotions_detection` working directory. Start the server from that directory:
+The application imports the \`service\` package and loads the ONNX model using a path relative to the \`emotions_detection\` working directory. Start the server from that directory:
 
-```bash
+\`\`\`bash
 cd emotions_detection
 uvicorn service.main:app --reload
-```
+\`\`\`
 
 The API will be available at:
 
@@ -113,44 +111,40 @@ The API will be available at:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Basic service response |
-| GET | `/test/` | Test endpoint |
-| POST | `/detect/` | Upload an image and receive an emotion prediction |
+| GET | \`/\` | Basic service response |
+| GET | \`/test/\` | Test endpoint |
+| POST | \`/detect/\` | Upload an image and receive an emotion prediction |
 
 ### Predict an Emotion
 
-Send a `multipart/form-data` request to `POST /detect/`. The uploaded file field must be named `im`.
+Send a \`multipart/form-data\` request to \`POST /detect/\`. The uploaded file field must be named \`im\`.
 
 **cURL example:**
 
-```bash
-curl -X POST "http://127.0.0.1:8000/detect/" \
+\`\`\`bash
+curl -X POST "http://127.0.0.1:8000/detect/" \\
   -F "im=@path/to/your/image.jpg"
-```
+\`\`\`
 
 **Example response:**
 
-```json
+\`\`\`json
 {
   "emotion": "happy",
   "time_elapsed": "0.12",
   "time_elapsed_preprocess": "0.03"
 }
-```
+\`\`\`
 
 The timing values are illustrative; actual values depend on the hardware and input image.
 
 ## Model Details
 
-- Model file: `emotions_detection/service/core/logic/zidan.onnx`
-- ONNX input name: `input_layer_3`
-- ONNX output name: `output_0`
-- Configured execution provider: `CPUExecutionProvider`
-- Input image size used by preprocessing: `256 × 256`
-
-## Scope
-
-The API performs image-based classification across the three emotion classes described above, using ONNX Runtime for inference.
+- Model file: \`emotions_detection/service/core/logic/zidan.onnx\`
+- ONNX input name: \`input_layer_3\`
+- ONNX output name: \`output_0\`
+- Configured execution provider: \`CPUExecutionProvider\`
+- Input image size used by preprocessing: \`256 × 256\`
 
 ## Author
 
